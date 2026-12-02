@@ -455,7 +455,21 @@
             flavor = "tap-preferred";
             tapping-term-ms = <300>;
             require-prior-idle-ms = <150>;
-            bindings = <&mm_a>, <&kp>;
+            bindings = <&mm_a>, <&a_tab>;
+        };
+
+        // Pestanas (Zen): Alt+Q = pestana anterior (Ctrl+RePag), Alt+A = siguiente (Ctrl+AvPag). Alt se descarta.
+        q_tab: q_tab {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp Q>, <&kp LC(PG_UP)>;
+            mods = <(MOD_LALT|MOD_RALT)>;
+        };
+        a_tab: a_tab {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp A>, <&kp LC(PG_DN)>;
+            mods = <(MOD_LALT|MOD_RALT)>;
         };
         mm_e: mm_e {
             compatible = "zmk,behavior-mod-morph";
@@ -542,8 +556,8 @@
         base_layer {
             display-name = "Base";
             bindings = <
-&esc_dictar LC(SPACE) ESC  &kp Q  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir 0 DEL
-&kp LSHFT      &tilde_a 0 A  &kp S  &kp D  &edicion LG(E) F  &kp G        &kp H  &kp J  &kp K      &kp L    &semi_enie 0 0  &kp TAB
+&esc_dictar LC(SPACE) ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir 0 DEL
+&kp LSHFT      &tilde_a 0 0  &kp S  &kp D  &edicion LG(E) F  &kp G        &kp H  &kp J  &kp K      &kp L    &semi_enie 0 0  &kp TAB
 &ctrl_alttab    &edicion LC(LS(E)) Z  &edicion LC(X) X  &edicion LC(C) C  &edicion LC(V) V  &kp B        &edicion LC(LS(N)) N  &kp M  &kp COMMA  &kp DOT  &kp SQT  &kp BSPC
                    &kp LALT  &td_raise_apps  &kp SPACE        &kp RET  &mo LOWER  &kp LGUI
             >;
@@ -554,8 +568,8 @@
         colemak_layer {
             display-name = "Colemak";
             bindings = <
-&trans  &kp Q  &kp W  &edicion LG(E) F  &kp P  &kp B        &kp J  &kp L  &tilde_u 0 U  &kp Y  &semi_enie 0 0  &trans
-&trans  &tilde_a 0 A  &edicion F2 R  &kp S  &kp T  &kp G        &kp M  &edicion LC(LS(N)) N  &tilde_e 0 E  &tilde_i 0 I  &tilde_o 0 O     &trans
+&trans  &q_tab  &kp W  &edicion LG(E) F  &kp P  &kp B        &kp J  &kp L  &tilde_u 0 U  &kp Y  &semi_enie 0 0  &trans
+&trans  &tilde_a 0 0  &edicion F2 R  &kp S  &kp T  &kp G        &kp M  &edicion LC(LS(N)) N  &tilde_e 0 E  &tilde_i 0 I  &tilde_o 0 O     &trans
 &trans  &edicion LC(LS(E)) Z  &edicion LC(X) X  &edicion LC(C) C  &kp D  &edicion LC(V) V        &kp K  &kp H  &trans &trans &trans    &trans
                     &trans  &trans  &trans        &trans  &trans  &trans
             >;
