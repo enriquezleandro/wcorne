@@ -573,7 +573,7 @@
         };
 
         // 1: Colemak-DH. Solo cambian las letras; el resto viene de la base.
-        // Se prende/apaga en Extra (Raise + Lower), tecla izquierda de la fila del medio.
+        // Se prende/apaga en Extra (Raise + Lower), columna de la derecha, tecla del medio.
         colemak_layer {
             display-name = "Colemak";
             bindings = <
@@ -620,7 +620,8 @@
             >;
         };
 
-        // 5: Mouse. Cursor con las teclas. Se prende/apaga en Extra (abajo a la izquierda, al lado de Apps).
+        // 5: Mouse. Cursor con las teclas. SIN ACCESO por ahora (06/12/2026 se saco el toggle de Extra).
+        // Para volver a usarla: poner &tog MOUSE en Extra (antes estaba arriba a la derecha, donde hoy esta Bloq Mayus).
         // Derecha: mover en H J K L (como Lower y Vim), scroll en U (abajo) e I (arriba). Izquierda: F clic, D clic derecho, S clic del medio.
         mouse_layer {
             display-name = "Mouse";
@@ -667,13 +668,14 @@
             >;
         };
 
-        // 7: Extra (Raise + Lower). F1-F12, multimedia arriba, Bluetooth abajo, QWERTY/Colemak, modo Apps y pantallas.
+        // 9: Extra (Raise + Lower). Izquierda: solo F1-F12, de abajo hacia arriba como Raise (F1-F4 abajo, F9-F12 arriba). Derecha, en columnas (de arriba a abajo):
+        // Anterior/Play/Siguiente | Vol+/Mute/Vol- | BT ant./BT sig./BT borrar | Escritorio <-/Ventana <-/- | Escritorio ->/Ventana ->/- | Bloq Mayus/QWERTY-Colemak/Bloquear PC
         extra_layer {
             display-name = "Extra";
             bindings = <
-&none           &none  &kp F1   &kp F2   &kp F3   &kp F4      &kp C_PLAY_PAUSE  &kp C_PREV         &kp C_NEXT  &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP
-&tog COLEMAK    &kp CAPS  &kp F5   &kp F6   &kp F7   &kp F8      &m_desk_izq       &m_desk_der         &none             &none              &none      &none
-&none           &tog MOUSE  &kp F9   &kp F10  &kp F11  &kp F12     &kp LG(LEFT)      &kp LG(RIGHT)      &bt BT_PRV  &bt BT_NXT  &bt BT_CLR  &kp LG(L)
+&none           &none  &kp F9   &kp F10  &kp F11  &kp F12     &kp C_PREV        &kp C_VOL_UP  &bt BT_PRV  &m_desk_izq   &m_desk_der    &kp CAPS
+&none           &none  &kp F5   &kp F6   &kp F7   &kp F8      &kp C_PLAY_PAUSE  &kp C_MUTE    &bt BT_NXT  &kp LG(LEFT)  &kp LG(RIGHT)  &tog COLEMAK
+&none           &none  &kp F1   &kp F2   &kp F3   &kp F4      &kp C_NEXT        &kp C_VOL_DN  &bt BT_CLR  &none         &none          &kp LG(L)
                                &trans  &trans  &kp SPACE    &kp RET  &trans  &kp RALT
             >;
         };
