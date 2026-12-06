@@ -8,11 +8,13 @@
 #define BASE     0
 #define COLEMAK  1
 #define APPS     2
-#define MOUSE    3
-#define PRECISO  4
-#define LOWER    5
-#define RAISE    6
-#define EXTRA    7
+#define JUEGOS   3
+#define JUEGOS_FN 4
+#define MOUSE    5
+#define PRECISO  6
+#define LOWER    7
+#define RAISE    8
+#define EXTRA    9
 
 // Combos: dos teclas juntas, solo en la capa base indicada. Posiciones:
 //  0  1  2  3  4  5     6  7  8  9 10 11
@@ -536,6 +538,13 @@
             tapping-term-ms = <200>;
             bindings = <&mo RAISE>, <&tog APPS>;
         };
+        // Lower: mantener = capa Lower; doble toque = prender/apagar modo Juegos
+        td_lower_juegos: td_lower_juegos {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <200>;
+            bindings = <&mo LOWER>, <&tog JUEGOS>;
+        };
         // (sin uso) toque = simbolo, mantener = Ctrl. Lower ahora tiene Ctrl directo abajo a la izquierda (para Ctrl+flechas). Balanced: evita Ctrl accidental al escribir rapido.
         ctrl_arroba: ctrl_arroba {
             compatible = "zmk,behavior-hold-tap";
@@ -559,7 +568,7 @@
 &esc_dictar LC(SPACE) ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir 0 DEL
 &kp LSHFT      &tilde_a 0 0  &kp S  &kp D  &edicion LG(E) F  &kp G        &kp H  &kp J  &kp K      &kp L    &semi_enie 0 0  &kp TAB
 &ctrl_alttab    &edicion LC(LS(E)) Z  &edicion LC(X) X  &edicion LC(C) C  &edicion LC(V) V  &kp B        &edicion LC(LS(N)) N  &kp M  &kp COMMA  &kp DOT  &kp SQT  &kp BSPC
-                   &kp LALT  &td_raise_apps  &kp SPACE        &kp RET  &mo LOWER  &kp LGUI
+                   &kp LALT  &td_raise_apps  &kp SPACE        &kp RET  &td_lower_juegos  &kp LGUI
             >;
         };
 
@@ -587,7 +596,31 @@
             >;
         };
 
-        // 3: Mouse. Cursor con las teclas. Se prende/apaga en Extra (abajo a la izquierda, al lado de Apps).
+        // 3: Juegos (Battlefield y similares). QWERTY limpio: Ctrl normal, sin funciones al mantener y sin combos.
+        // Se prende/apaga con doble toque de Lower. Pulgar izq. del medio (Raise) mantenido = capa Juegos Fn.
+        juegos_layer {
+            display-name = "Juegos";
+            bindings = <
+&kp ESC    &kp Q  &kp W  &kp E  &kp R  &kp T        &kp Y  &kp U  &kp I  &kp O  &kp P     &kp DEL
+&kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G        &kp H  &kp J  &kp K  &kp L  &colon_mm  &trans
+&kp LCTRL  &kp Z  &kp X  &kp C  &kp V  &kp B        &kp N  &kp M  &kp COMMA  &kp DOT  &kp SQT   &trans
+                    &kp LALT  &mo JUEGOS_FN  &kp SPACE        &trans  &trans  &trans
+            >;
+        };
+
+        // 4: Juegos Fn (mantener el pulgar izq. del medio en Juegos). Q E R T = F1-F4, F G = F5 F6, fila de abajo = 1-5.
+        // La W y el resto siguen igual (para poder moverse mientras se cambia de arma).
+        juegos_fn_layer {
+            display-name = "Juegos Fn";
+            bindings = <
+&trans  &kp F1  &trans  &kp F2  &kp F3  &kp F4        &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &kp F5  &kp F6        &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5        &trans  &trans  &trans  &trans  &trans  &trans
+                    &trans  &trans  &trans        &trans  &trans  &trans
+            >;
+        };
+
+        // 5: Mouse. Cursor con las teclas. Se prende/apaga en Extra (abajo a la izquierda, al lado de Apps).
         // Derecha: mover en H J K L (como Lower y Vim), scroll en U (abajo) e I (arriba). Izquierda: F clic, D clic derecho, S clic del medio.
         mouse_layer {
             display-name = "Mouse";
