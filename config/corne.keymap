@@ -387,13 +387,13 @@
         };
 
 
-        // Arriba der.: toque = Del, mantener = transcribir y traducir con Handy (Ctrl+Shift+Space)
+        // Arriba der.: toque = Del, mantener = F13 (atajo libre para Superwhisper)
         esc_traducir: esc_traducir {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <250>;
-            bindings = <&m_traducir>, <&kp>;
+            bindings = <&kp>, <&kp>;
         };
 
         // ; : toque = punto y coma, mantener = n con tilde (con Shift, mayuscula). Solo Windows.
@@ -561,11 +561,11 @@
         // 0: Base. Shift normal (Bloq Mayus en Lower y en Extra).
         // Abajo izq: Ctrl; con Alt mantenido = Tab (Alt+Tab).
         // Mantenidas: Z descomprimir (Ctrl+Shift+E), X cortar, C copiar, V pegar, R renombrar (F2), F Explorador (Win+E), vocales con tilde (A E I O U), N nueva carpeta (Ctrl+Shift+N), : dos puntos (con Shift, ;) y mantenida enie (Alt+0241); en Lower, ? mantenido = apertura de pregunta (Alt+0191) y ! apertura de exclamacion (Alt+0161).
-        // Arriba izq: toque = Esc, mantener = transcribir (Handy). Arriba der.: toque = Del, mantener = traducir (Handy).
+        // Arriba izq: toque = Esc, mantener = transcribir (Handy). Arriba der.: toque = Del, mantener = F13.
         base_layer {
             display-name = "Base";
             bindings = <
-&esc_dictar LC(SPACE) ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir 0 DEL
+&esc_dictar LC(SPACE) ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir F13 DEL
 &kp LSHFT      &tilde_a 0 0  &kp S  &kp D  &edicion LG(E) F  &kp G        &kp H  &kp J  &kp K      &kp L    &semi_enie 0 0  &kp TAB
 &ctrl_alttab    &edicion LC(LS(E)) Z  &edicion LC(X) X  &edicion LC(C) C  &edicion LC(V) V  &kp B        &edicion LC(LS(N)) N  &kp M  &kp COMMA  &kp DOT  &kp SQT  &kp BSPC
                    &kp LALT  &td_raise_apps  &kp SPACE        &kp RET  &td_lower_juegos  &kp LGUI
