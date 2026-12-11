@@ -584,13 +584,13 @@
             >;
         };
 
-        // 2: Apps (D5, Lumion, AutoCAD, juegos). Letras QWERTY normales, sin funciones al mantener. Solo combo Z+X (Del).
+        // 2: Apps (D5, Lumion, AutoCAD, juegos). Letras QWERTY normales, sin funciones al mantener. Solo combo Z+X (Del). Alt+Q / Alt+A cambian de pestana igual que en la base.
         // Se prende/apaga con doble toque de Raise.
         apps_layer {
             display-name = "Apps";
             bindings = <
-&kp ESC    &kp Q  &kp W  &kp E  &kp R  &kp T        &kp Y  &kp U  &kp I  &kp O  &kp P     &kp DEL
-&kp LSHFT  &kp A  &kp S  &kp D  &kp F  &kp G        &kp H  &kp J  &kp K  &kp L  &colon_mm  &trans
+&kp ESC    &q_tab  &kp W  &kp E  &kp R  &kp T        &kp Y  &kp U  &kp I  &kp O  &kp P     &kp DEL
+&kp LSHFT  &a_tab  &kp S  &kp D  &kp F  &kp G        &kp H  &kp J  &kp K  &kp L  &colon_mm  &trans
 &ctrl_alttab &kp Z  &kp X  &kp C  &kp V  &kp B        &kp N  &kp M  &kp COMMA  &kp DOT  &kp SQT   &trans
                     &trans  &trans  &trans        &trans  &trans  &trans
             >;
