@@ -7,14 +7,15 @@
 
 #define BASE     0
 #define COLEMAK  1
-#define APPS     2
-#define JUEGOS   3
-#define JUEGOS_FN 4
-#define MOUSE    5
-#define PRECISO  6
-#define LOWER    7
-#define RAISE    8
-#define EXTRA    9
+#define WHISPER  2
+#define APPS     3
+#define JUEGOS   4
+#define JUEGOS_FN 5
+#define MOUSE    6
+#define PRECISO  7
+#define LOWER    8
+#define RAISE    9
+#define EXTRA    10
 
 // Combos: dos teclas juntas, solo en la capa base indicada. Posiciones:
 //  0  1  2  3  4  5     6  7  8  9 10 11
@@ -584,7 +585,19 @@
             >;
         };
 
-        // 2: Apps (D5, Lumion, AutoCAD, juegos). Letras QWERTY normales, sin funciones al mantener. Solo combo Z+X (Del). Alt+Q / Alt+A cambian de pestana igual que en la base.
+        // 2: Whisper. Solo cambia Esc mantenido: manda Ctrl+Alt+Shift+F11 (Superwhisper) en vez de Right Shift (dictado de Claude).
+        // Se prende/apaga en Extra (abajo a la derecha, al lado de Bloquear PC). Va antes de Apps/Lower/Raise para no pisarlas.
+        whisper_layer {
+            display-name = "Whisper";
+            bindings = <
+&esc_dictar LC(LA(LS(F11))) ESC  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
+                    &trans  &trans  &trans        &trans  &trans  &trans
+            >;
+        };
+
+        // 3: Apps (D5, Lumion, AutoCAD, juegos). Letras QWERTY normales, sin funciones al mantener. Solo combo Z+X (Del). Alt+Q / Alt+A cambian de pestana igual que en la base.
         // Se prende/apaga con doble toque de Raise.
         apps_layer {
             display-name = "Apps";
@@ -596,7 +609,7 @@
             >;
         };
 
-        // 3: Juegos (Battlefield y similares). QWERTY limpio: Ctrl normal, sin funciones al mantener y sin combos.
+        // 4: Juegos (Battlefield y similares). QWERTY limpio: Ctrl normal, sin funciones al mantener y sin combos.
         // Se prende/apaga con doble toque de Lower. Pulgar izq. del medio (Raise) mantenido = capa Juegos Fn.
         juegos_layer {
             display-name = "Juegos";
@@ -608,7 +621,7 @@
             >;
         };
 
-        // 4: Juegos Fn (mantener el pulgar izq. del medio en Juegos). Q E R T = F1-F4, F G = F5 F6, fila de abajo = 1-5.
+        // 5: Juegos Fn (mantener el pulgar izq. del medio en Juegos). Q E R T = F1-F4, F G = F5 F6, fila de abajo = 1-5.
         // La W y el resto siguen igual (para poder moverse mientras se cambia de arma).
         juegos_fn_layer {
             display-name = "Juegos Fn";
@@ -620,7 +633,7 @@
             >;
         };
 
-        // 5: Mouse. Cursor con las teclas. SIN ACCESO por ahora (06/12/2026 se saco el toggle de Extra).
+        // 6: Mouse. Cursor con las teclas. SIN ACCESO por ahora (06/12/2026 se saco el toggle de Extra).
         // Para volver a usarla: poner &tog MOUSE en Extra (antes estaba arriba a la derecha, donde hoy esta Bloq Mayus).
         // Derecha: mover en H J K L (como Lower y Vim), scroll en U (abajo) e I (arriba). Izquierda: F clic, D clic derecho, S clic del medio.
         mouse_layer {
@@ -633,7 +646,7 @@
             >;
         };
 
-        // 4: Preciso. Mantener A en la capa Mouse: el cursor va a 1/4 de velocidad.
+        // 7: Preciso. Mantener A en la capa Mouse: el cursor va a 1/4 de velocidad.
         preciso_layer {
             display-name = "Preciso";
             bindings = <
@@ -644,7 +657,7 @@
             >;
         };
 
-        // 5: Lower (pulgar derecho). Izquierda: simbolos de programacion. Derecha: navegacion.
+        // 8: Lower (pulgar derecho). Izquierda: simbolos de programacion. Derecha: navegacion.
         lower_layer {
             display-name = "Lower";
             bindings = <
@@ -655,7 +668,7 @@
             >;
         };
 
-        // 6: Raise (pulgar izquierdo). Izquierda: numerico. Derecha: VS Code (arriba: sel./duplicar/borrar linea, buscar en proyecto, buscar archivo, paleta).
+        // 9: Raise (pulgar izquierdo). Izquierda: numerico. Derecha: VS Code (arriba: sel./duplicar/borrar linea, buscar en proyecto, buscar archivo, paleta).
         // VS Code: medio: volver atras/adelante, sidebar, terminal, chat AI; fila de abajo: Alt+flechas mover linea, Ctrl+Shift+L sel. coincidencias,
         //          Shift+Alt+I cursores, Alt+Shift+F formatear, Ctrl+F5 ejecutar.
         raise_layer {
@@ -668,14 +681,14 @@
             >;
         };
 
-        // 9: Extra (Raise + Lower). Izquierda: solo F1-F12, de abajo hacia arriba como Raise (F1-F4 abajo, F9-F12 arriba). Derecha, en columnas (de arriba a abajo):
-        // Anterior/Play/Siguiente | Vol+/Mute/Vol- | BT ant./BT sig./BT borrar | Escritorio <-/Ventana <-/- | Escritorio ->/Ventana ->/- | Bloq Mayus/QWERTY-Colemak/Bloquear PC
+        // 10: Extra (Raise + Lower). Izquierda: solo F1-F12, de abajo hacia arriba como Raise (F1-F4 abajo, F9-F12 arriba). Derecha, en columnas (de arriba a abajo):
+        // Anterior/Play/Siguiente | Vol+/Mute/Vol- | BT ant./BT sig./BT borrar | Escritorio <-/Ventana <-/- | Escritorio ->/Ventana ->/Modo Whisper | Bloq Mayus/QWERTY-Colemak/Bloquear PC
         extra_layer {
             display-name = "Extra";
             bindings = <
 &none           &none  &kp F9   &kp F10  &kp F11  &kp F12     &kp C_PREV        &kp C_VOL_UP  &bt BT_PRV  &m_desk_izq   &m_desk_der    &kp CAPS
 &none           &none  &kp F5   &kp F6   &kp F7   &kp F8      &kp C_PLAY_PAUSE  &kp C_MUTE    &bt BT_NXT  &kp LG(LEFT)  &kp LG(RIGHT)  &tog COLEMAK
-&none           &none  &kp F1   &kp F2   &kp F3   &kp F4      &kp C_NEXT        &kp C_VOL_DN  &bt BT_CLR  &none         &none          &kp LG(L)
+&none           &none  &kp F1   &kp F2   &kp F3   &kp F4      &kp C_NEXT        &kp C_VOL_DN  &bt BT_CLR  &none         &tog WHISPER   &kp LG(L)
                                &trans  &trans  &kp SPACE    &kp RET  &trans  &kp RALT
             >;
         };
