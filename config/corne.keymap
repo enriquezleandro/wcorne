@@ -388,7 +388,7 @@
         };
 
 
-        // Arriba der.: toque = Del, mantener = Ctrl+Alt+Shift+F12 (atajo libre para Superwhisper)
+        // Arriba der.: toque = Del, mantener = la tecla que se le pase (Claude: Right Ctrl+Right Shift = Write for me; modo Whisper: Ctrl+Alt+Shift+F12)
         esc_traducir: esc_traducir {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -562,11 +562,11 @@
         // 0: Base. Shift normal (Bloq Mayus en Lower y en Extra).
         // Abajo izq: Ctrl; con Alt mantenido = Tab (Alt+Tab).
         // Mantenidas: Z descomprimir (Ctrl+Shift+E), X cortar, C copiar, V pegar, R renombrar (F2), F Explorador (Win+E), vocales con tilde (A E I O U), N nueva carpeta (Ctrl+Shift+N), : dos puntos (con Shift, ;) y mantenida enie (Alt+0241); en Lower, ? mantenido = apertura de pregunta (Alt+0191) y ! apertura de exclamacion (Alt+0161).
-        // Arriba izq: toque = Esc, mantener = Right Shift (dictado de Claude; antes Ctrl+Alt+Shift+F11 para Superwhisper: &esc_dictar LC(LA(LS(F11))) ESC). Arriba der.: toque = Del, mantener = Ctrl+Alt+Shift+F12.
+        // Arriba izq: toque = Esc, mantener = Right Shift (dictado de Claude; antes Ctrl+Alt+Shift+F11 para Superwhisper: &esc_dictar LC(LA(LS(F11))) ESC). Arriba der.: toque = Del, mantener = Right Ctrl+Right Shift (Write for me de Claude; en modo Whisper, Ctrl+Alt+Shift+F12).
         base_layer {
             display-name = "Base";
             bindings = <
-&esc_dictar RSHFT ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir LC(LA(LS(F12))) DEL
+&esc_dictar RSHFT ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir RC(RSHFT) DEL
 &kp LSHFT      &tilde_a 0 0  &kp S  &kp D  &edicion LG(E) F  &kp G        &kp H  &kp J  &kp K      &kp L    &semi_enie 0 0  &kp TAB
 &ctrl_alttab    &edicion LC(LS(E)) Z  &edicion LC(X) X  &edicion LC(C) C  &edicion LC(V) V  &kp B        &edicion LC(LS(N)) N  &kp M  &kp COMMA  &kp DOT  &kp SQT  &kp BSPC
                    &kp LALT  &td_raise_apps  &kp SPACE        &kp RET  &td_lower_juegos  &kp LGUI
@@ -585,12 +585,12 @@
             >;
         };
 
-        // 2: Whisper. Solo cambia Esc mantenido: manda Ctrl+Alt+Shift+F11 (Superwhisper) en vez de Right Shift (dictado de Claude).
+        // 2: Whisper. Solo cambian Esc y Del mantenidos: Ctrl+Alt+Shift+F11 / F12 (Superwhisper) en vez de Right Shift / Right Ctrl+Right Shift (Claude).
         // Se prende/apaga en Extra (abajo a la derecha, al lado de Bloquear PC). Va antes de Apps/Lower/Raise para no pisarlas.
         whisper_layer {
             display-name = "Whisper";
             bindings = <
-&esc_dictar LC(LA(LS(F11))) ESC  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
+&esc_dictar LC(LA(LS(F11))) ESC  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &esc_traducir LC(LA(LS(F12))) DEL
 &trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
                     &trans  &trans  &trans        &trans  &trans  &trans
