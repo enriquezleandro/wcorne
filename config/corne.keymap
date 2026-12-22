@@ -7,7 +7,7 @@
 
 #define BASE     0
 #define COLEMAK  1
-#define WHISPER  2
+#define CLAUDE   2
 #define APPS     3
 #define JUEGOS   4
 #define JUEGOS_FN 5
@@ -311,20 +311,20 @@
 
     combos {
         compatible = "zmk,combos";
-        COMBO(c_paren, &m_paren, 19 20, BASE)   // J + K  ->  ()
-        COMBO(c_brace, &m_brace, 20 21, BASE)   // K + L  ->  {}
-        COMBO(c_bracket, &m_bracket, 31 32, BASE)   // M + ,  ->  []
-        COMBO(c_cerrar, &kp LA(F4), 1 2, BASE COLEMAK)   // Q + W  ->  Alt+F4 (cerrar ventana), tambien en Colemak
-        COMBO(c_minimizar, &m_minimizar, 1 3, BASE COLEMAK)   // Q + E (en Colemak, Q + F)  ->  minimizar ventana (Alt+Espacio, N)
-        COMBO(c_del, &kp DEL, 25 26, BASE COLEMAK APPS)   // Z + X  ->  Del (tambien en modo Apps)
-        COMBO(c_eqeq, &m_eqeq, 26 27, BASE)   // X + C  ->  ==
-        COMBO(c_lte, &m_lte, 27 28, BASE)   // C + V  ->  <=
-        COMBO(c_gte, &m_gte, 28 29, BASE)   // V + B  ->  >=
-        COMBO(c_neq, &m_neq, 14 15, BASE)   // S + D  ->  !=
-        COMBO(c_pluseq, &m_pluseq, 15 16, BASE)   // D + F  ->  +=
-        COMBO(c_minuseq, &m_minuseq, 16 17, BASE)   // F + G  ->  -=
-        COMBO(c_dslash, &m_dslash, 32 33, BASE)   // , + .  ->  //
-        COMBO(c_dstar, &m_dstar, 30 31, BASE)   // N + M  ->  **
+        COMBO(c_paren, &m_paren, 19 20, BASE CLAUDE)   // J + K  ->  ()
+        COMBO(c_brace, &m_brace, 20 21, BASE CLAUDE)   // K + L  ->  {}
+        COMBO(c_bracket, &m_bracket, 31 32, BASE CLAUDE)   // M + ,  ->  []
+        COMBO(c_cerrar, &kp LA(F4), 1 2, BASE CLAUDE COLEMAK)   // Q + W  ->  Alt+F4 (cerrar ventana), tambien en Colemak
+        COMBO(c_minimizar, &m_minimizar, 1 3, BASE CLAUDE COLEMAK)   // Q + E (en Colemak, Q + F)  ->  minimizar ventana (Alt+Espacio, N)
+        COMBO(c_del, &kp DEL, 25 26, BASE CLAUDE COLEMAK APPS)   // Z + X  ->  Del (tambien en modo Apps)
+        COMBO(c_eqeq, &m_eqeq, 26 27, BASE CLAUDE)   // X + C  ->  ==
+        COMBO(c_lte, &m_lte, 27 28, BASE CLAUDE)   // C + V  ->  <=
+        COMBO(c_gte, &m_gte, 28 29, BASE CLAUDE)   // V + B  ->  >=
+        COMBO(c_neq, &m_neq, 14 15, BASE CLAUDE)   // S + D  ->  !=
+        COMBO(c_pluseq, &m_pluseq, 15 16, BASE CLAUDE)   // D + F  ->  +=
+        COMBO(c_minuseq, &m_minuseq, 16 17, BASE CLAUDE)   // F + G  ->  -=
+        COMBO(c_dslash, &m_dslash, 32 33, BASE CLAUDE)   // , + .  ->  //
+        COMBO(c_dstar, &m_dstar, 30 31, BASE CLAUDE)   // N + M  ->  **
         // Colemak-DH: las posiciones que en Colemak caen sobre pares comunes se movieron.
         COMBO(k_neq,     &m_neq,     6 7,   COLEMAK)   // J + L  ->  !=
         COMBO(k_pluseq,  &m_pluseq,  2 3,   COLEMAK)   // W + F  ->  +=
@@ -340,7 +340,7 @@
     };
 
     behaviors {
-        // Esc: toque = Esc, mantener = la tecla que se le pase (hoy Right Shift, dictado de Claude)
+        // Esc: toque = Esc, mantener = la tecla que se le pase (base: Ctrl+Alt+Shift+F11 = Superwhisper; Base C: Right Shift = dictado de Claude)
         esc_dictar: esc_dictar {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -388,7 +388,7 @@
         };
 
 
-        // Arriba der.: toque = Del, mantener = la tecla que se le pase (Claude: Right Ctrl+Right Shift = Write for me; modo Whisper: Ctrl+Alt+Shift+F12)
+        // Arriba der.: toque = Del, mantener = la tecla que se le pase (base: Ctrl+Alt+Shift+F12 = Superwhisper; Base C: Right Ctrl+Right Shift = Write for me de Claude)
         esc_traducir: esc_traducir {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -562,11 +562,11 @@
         // 0: Base. Shift normal (Bloq Mayus en Lower y en Extra).
         // Abajo izq: Ctrl; con Alt mantenido = Tab (Alt+Tab).
         // Mantenidas: Z descomprimir (Ctrl+Shift+E), X cortar, C copiar, V pegar, R renombrar (F2), F Explorador (Win+E), vocales con tilde (A E I O U), N nueva carpeta (Ctrl+Shift+N), : dos puntos (con Shift, ;) y mantenida enie (Alt+0241); en Lower, ? mantenido = apertura de pregunta (Alt+0191) y ! apertura de exclamacion (Alt+0161).
-        // Arriba izq: toque = Esc, mantener = Right Shift (dictado de Claude; antes Ctrl+Alt+Shift+F11 para Superwhisper: &esc_dictar LC(LA(LS(F11))) ESC). Arriba der.: toque = Del, mantener = Right Ctrl+Right Shift (Write for me de Claude; en modo Whisper, Ctrl+Alt+Shift+F12).
+        // Arriba izq: toque = Esc, mantener = Ctrl+Alt+Shift+F11 (dictado de Superwhisper). Arriba der.: toque = Del, mantener = Ctrl+Alt+Shift+F12 (Superwhisper). En Base C (capa 2) pasan a ser los de Claude.
         base_layer {
             display-name = "Base";
             bindings = <
-&esc_dictar RSHFT ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir RC(RSHFT) DEL
+&esc_dictar LC(LA(LS(F11))) ESC  &q_tab  &kp W  &tilde_e 0 E  &edicion F2 R  &kp T        &kp Y  &tilde_u 0 U  &tilde_i 0 I      &tilde_o 0 O    &kp P     &esc_traducir LC(LA(LS(F12))) DEL
 &kp LSHFT      &tilde_a 0 0  &kp S  &kp D  &edicion LG(E) F  &kp G        &kp H  &kp J  &kp K      &kp L    &semi_enie 0 0  &kp TAB
 &ctrl_alttab    &edicion LC(LS(E)) Z  &edicion LC(X) X  &edicion LC(C) C  &edicion LC(V) V  &kp B        &edicion LC(LS(N)) N  &kp M  &kp COMMA  &kp DOT  &kp SQT  &kp BSPC
                    &kp LALT  &td_raise_apps  &kp SPACE        &kp RET  &td_lower_juegos  &kp LGUI
@@ -585,12 +585,12 @@
             >;
         };
 
-        // 2: Whisper. Solo cambian Esc y Del mantenidos: Ctrl+Alt+Shift+F11 / F12 (Superwhisper) en vez de Right Shift / Right Ctrl+Right Shift (Claude).
+        // 2: Base C (Claude). Solo cambian Esc y Del mantenidos: Right Shift (dictado) / Right Ctrl+Right Shift (Write for me) en vez de Ctrl+Alt+Shift+F11 / F12 (Superwhisper). Los combos de la base tambien funcionan aca.
         // Se prende/apaga en Extra (abajo a la derecha, al lado de Bloquear PC). Va antes de Apps/Lower/Raise para no pisarlas.
-        whisper_layer {
-            display-name = "Whisper";
+        claude_layer {
+            display-name = "Base C";
             bindings = <
-&esc_dictar LC(LA(LS(F11))) ESC  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &esc_traducir LC(LA(LS(F12))) DEL
+&esc_dictar RSHFT ESC  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &esc_traducir RC(RSHFT) DEL
 &trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans        &trans  &trans  &trans  &trans  &trans  &trans
                     &trans  &trans  &trans        &trans  &trans  &trans
@@ -682,13 +682,13 @@
         };
 
         // 10: Extra (Raise + Lower). Izquierda: solo F1-F12, de abajo hacia arriba como Raise (F1-F4 abajo, F9-F12 arriba). Derecha, en columnas (de arriba a abajo):
-        // Anterior/Play/Siguiente | Vol+/Mute/Vol- | BT ant./BT sig./BT borrar | Escritorio <-/Ventana <-/- | Escritorio ->/Ventana ->/Modo Whisper | Bloq Mayus/QWERTY-Colemak/Bloquear PC
+        // Anterior/Play/Siguiente | Vol+/Mute/Vol- | BT ant./BT sig./BT borrar | Escritorio <-/Ventana <-/- | Escritorio ->/Ventana ->/Base C (dictado de Claude) | Bloq Mayus/QWERTY-Colemak/Bloquear PC
         extra_layer {
             display-name = "Extra";
             bindings = <
 &none           &none  &kp F9   &kp F10  &kp F11  &kp F12     &kp C_PREV        &kp C_VOL_UP  &bt BT_PRV  &m_desk_izq   &m_desk_der    &kp CAPS
 &none           &none  &kp F5   &kp F6   &kp F7   &kp F8      &kp C_PLAY_PAUSE  &kp C_MUTE    &bt BT_NXT  &kp LG(LEFT)  &kp LG(RIGHT)  &tog COLEMAK
-&none           &none  &kp F1   &kp F2   &kp F3   &kp F4      &kp C_NEXT        &kp C_VOL_DN  &bt BT_CLR  &none         &tog WHISPER   &kp LG(L)
+&none           &none  &kp F1   &kp F2   &kp F3   &kp F4      &kp C_NEXT        &kp C_VOL_DN  &bt BT_CLR  &none         &tog CLAUDE   &kp LG(L)
                                &trans  &trans  &kp SPACE    &kp RET  &trans  &kp RALT
             >;
         };
